@@ -1,0 +1,16 @@
+name: Testes Automáticos PHP
+on: [push] # Roda o robô toda vez que você enviar código
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Instalar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Instalar Dependências
+        run: composer install
+      - name: Rodar PHPUnit
+        run: ./vendor/bin/phpunit tests
